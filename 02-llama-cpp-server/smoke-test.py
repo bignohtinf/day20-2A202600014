@@ -8,7 +8,7 @@ import time
 
 import httpx
 
-BASE_URL = "http://localhost:8080/v1"
+BASE_URL = "http://localhost:8081/v1"
 
 
 def main() -> int:
@@ -38,7 +38,7 @@ def main() -> int:
 
     print("==> GET /metrics (head)")
     try:
-        m = httpx.get("http://localhost:8080/metrics", timeout=5.0)
+        m = httpx.get("http://localhost:8081/metrics", timeout=5.0)
         for line in m.text.splitlines()[:25]:
             print(f"   {line}")
     except httpx.HTTPError:
